@@ -70,7 +70,7 @@ def _sha256_file(path: str) -> str:
 def download_file(url: str, dest: str):
     """Download url to dest if not present. Verify SHA256 if provided."""
     if not os.path.exists(dest):
-        r = requests.get(url, stream=True, timeout=60)
+        r = requests.get(url, stream=True, timeout=180)
         r.raise_for_status()
         with open(dest, "wb") as f:
             for chunk in r.iter_content(chunk_size=1024 * 256):
