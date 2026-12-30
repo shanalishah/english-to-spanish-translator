@@ -1,4 +1,10 @@
-streamlit
-tensorflow
-keras
-numpy
+streamlit>=1.36,<2
+# CPU-only TensorFlow is enough for this app and is smaller on Streamlit Community Cloud.
+tensorflow-cpu==2.22.1
+keras>=3.12.0,<3.17
+# NumPy 2.6.0 makes np.issubdtype a C builtin. TensorFlow 2.22.1 then fails at import with:
+# AttributeError: 'builtin_function_or_method' object has no attribute '_tf_api_names'
+# Keep NumPy on 2.1+ so Python 3.13 wheels stay available, and below 2.6 until TensorFlow ships a fix.
+numpy>=2.1.0,<2.6
+requests>=2.31,<3
+packaging>=24
